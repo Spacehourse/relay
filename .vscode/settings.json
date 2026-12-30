@@ -1,0 +1,55 @@
+{
+  "go.useLanguageServer": true,
+  "go.lintTool": "golangci-lint",
+  "go.lintOnSave": "workspace",
+  "go.formatTool": "goimports",
+  "go.toolsManagement.autoUpdate": false,
+  "go.coverOnSave": false,
+  "go.coverOnTestPackage": true,
+  "go.coverageOptions": "showBothCoveredAndUncoveredCode",
+  "go.inferGopath": false,
+  "go.testFlags": ["-v", "-count=1"],
+  "go.buildTags": "",
+
+  "gopls": {
+    "ui.semanticTokens": true,
+    "ui.completion.usePlaceholders": true,
+    "ui.diagnostic.analyses": {
+      "unusedparams": true,
+      "shadow": true,
+      "fieldalignment": false,
+      "nilness": true,
+      "unusedwrite": true
+    },
+    "ui.diagnostic.staticcheck": true,
+    "formatting.gofumpt": false
+  },
+
+  "[go]": {
+    "editor.defaultFormatter": "golang.go",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    },
+    "editor.tabSize": 4,
+    "editor.insertSpaces": false,
+    "editor.rulers": [100]
+  },
+
+  "[go.mod]": {
+    "editor.defaultFormatter": "golang.go",
+    "editor.formatOnSave": true
+  },
+
+  "files.eol": "\n",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.exclude": {
+    "**/bin": true,
+    "**/coverage.out": true
+  },
+  "search.exclude": {
+    "**/bin": true,
+    "**/vendor": true
+  }
+}

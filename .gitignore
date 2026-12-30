@@ -1,0 +1,46 @@
+# --- Go build artefacts -------------------------------------------------
+/bin/
+/dist/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# --- Test & coverage output ---------------------------------------------
+*.test
+*.out
+coverage.*
+*.prof
+
+# --- Go workspace files (local-only, must not be committed) --------------
+go.work
+go.work.sum
+
+# --- Env files and secrets ----------------------------------------------
+# .env.example IS committed (it is documentation); .env is not.
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# --- Local data / volumes -----------------------------------------------
+/data/
+/tmp/
+/pgdata/
+
+# --- Editors and OS ------------------------------------------------------
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Vendor (we use the module cache, not vendoring) --------------------
+/vendor/

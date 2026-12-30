@@ -1,0 +1,25 @@
+# Commit message template. Install once with:
+#   git config --global commit.template .gitmessage.txt
+#
+# Format: Conventional Commits (https://www.conventionalcommits.org)
+#
+#   <type>(<scope>): <subject, imperative mood, <= 72 chars>
+#
+#   <body: what and why, not how. Wrap at 100 chars.>
+#
+#   <footer: BREAKING CHANGE / Closes #123>
+#
+# Types used in this repo:
+#   feat      a new capability
+#   fix       a bug fix
+#   perf      a performance improvement
+#   refactor  code change that neither fixes a bug nor adds a feature
+#   test      adding or correcting tests
+#   docs      documentation only
+#   chore     build, tooling, deps, CI
+#
+# Examples:
+#   feat(delivery): retry failed webhooks with exponential backoff
+#   fix(store): close rows before returning from ListEndpoints
+#   test(middleware): cover the panic path in Recoverer
+

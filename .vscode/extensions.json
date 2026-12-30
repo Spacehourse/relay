@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "golang.go",
+    "GitHub.vscode-github-actions",
+    "redhat.vscode-yaml",
+    "ms-azuretools.vscode-docker",
+    "humao.rest-client",
+    "streetsidesoftware.code-spell-checker"
+  ]
+}

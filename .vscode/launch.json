@@ -1,0 +1,50 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug relay (local)",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/cmd/relay",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "APP_ENV": "local",
+        "APP_HOST": "127.0.0.1",
+        "APP_PORT": "8080",
+        "LOG_LEVEL": "debug",
+        "LOG_FORMAT": "text"
+      },
+      "args": []
+    },
+    {
+      "name": "Debug relay (json logs)",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/cmd/relay",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "APP_ENV": "local",
+        "APP_PORT": "8080",
+        "LOG_LEVEL": "debug",
+        "LOG_FORMAT": "json"
+      }
+    },
+    {
+      "name": "Debug current test file",
+      "type": "go",
+      "request": "launch",
+      "mode": "test",
+      "program": "${fileDirname}",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Attach to running relay (dlv)",
+      "type": "go",
+      "request": "attach",
+      "mode": "local",
+      "processId": "${command:pickProcess}"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "go: build relay",
+      "type": "shell",
+      "command": "go build -trimpath -ldflags \"-X main.version=dev\" -o bin/relay.exe ./cmd/relay",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$go"]
+    },
+    {
+      "label": "go: run relay",
+      "type": "shell",
+      "command": "go run ./cmd/relay",
+      "options": {
+        "env": {
+          "APP_ENV": "local",
+          "LOG_LEVEL": "debug",
+          "LOG_FORMAT": "text"
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "go: test all (verbose)",
+      "type": "shell",
+      "command": "go test ./... -v -count=1",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": ["$go"]
+    },
+    {
+      "label": "go: test with coverage",
+      "type": "shell",
+      "command": "go test ./... -covermode=set -coverprofile=coverage.out; go tool cover -func=coverage.out",
+      "problemMatcher": []
+    },
+    {
+      "label": "lint: golangci-lint",
+      "type": "shell",
+      "command": "golangci-lint run ./...",
+      "problemMatcher": []
+    },
+    {
+      "label": "fmt: goimports all",
+      "type": "shell",
+      "command": "goimports -w -local github.com/spacehourse/relay .",
+      "problemMatcher": []
+    },
+    {
+      "label": "verify: everything (pre-push)",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "fmt: goimports all",
+        "lint: golangci-lint",
+        "go: test with coverage",
+        "go: build relay"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

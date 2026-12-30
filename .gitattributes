@@ -1,0 +1,27 @@
+# Force LF line endings for source files.
+#
+# You are on Windows, CI runs on Linux, and Docker builds on Linux. Without
+# this, git's autocrlf will happily convert .go files to CRLF on checkout,
+# which makes gofmt/goimports and every diff in a PR look like the whole file
+# changed.
+* text=auto eol=lf
+
+# Explicit rules for clarity.
+*.go     text eol=lf
+*.mod    text eol=lf
+*.sum    text eol=lf
+*.yml    text eol=lf
+*.yaml   text eol=lf
+*.md     text eol=lf
+*.json   text eol=lf
+*.ps1    text eol=lf
+*.sh     text eol=lf
+Makefile text eol=lf
+Dockerfile text eol=lf
+
+# Never touch binary files.
+*.png    binary
+*.jpg    binary
+*.ico    binary
+*.zip    binary
+*.gz     binary

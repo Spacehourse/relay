@@ -1,0 +1,54 @@
+version: "2"
+
+# golangci-lint v2 config.
+# Docs: https://golangci-lint.run/docs/configuration/
+#
+# Enabled by default in v2: errcheck, govet, ineffassign, staticcheck, unused.
+# Everything below is additive — each linter earns its place by catching a
+# real class of bug, not by enforcing taste.
+
+run:
+  timeout: 5m
+  tests: true
+
+linters:
+  enable:
+    - bodyclose   # every http.Response.Body must be closed, or connections leak
+    - errorlint   # use %w / errors.Is / errors.As, not == on errors
+    - gocritic    # a large bundle of diagnostics and performance checks
+    - misspell    # typos in comments and identifiers
+    - nilerr      # returning nil after checking err != nil (silent bug)
+    - noctx       # http requests built without a context (untraceable)
+    - prealloc    # slices that should be preallocated with make([]T, 0, n)
+    - revive      # the maintained successor of golint
+    - unconvert   # unnecessary type conversions
+  settings:
+    revive:
+      confidence: 0.8
+    gocritic:
+      disabled-checks:
+        - ifElseChain   # we prefer readable if/else over clever switches here
+  exclusions:
+    generated: lax
+    presets:
+      - common-false-positives
+      - std-error-handling
+    rules:
+      # Tests legitimately discard errors and have unused params.
+      - path: _test\.go
+        linters:
+          - errcheck
+          - unparam
+          - prealloc
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    goimports:
+      # Keeps our own imports in a separate group, below the stdlib.
+      local-prefixes:
+        - github.com/spacehourse/relay
+  exclusions:
+    generated: lax
