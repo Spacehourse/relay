@@ -71,7 +71,7 @@ jobs:
           echo "### Test coverage: \`$TOTAL\`" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload coverage profile
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage
           path: coverage.out
@@ -116,7 +116,7 @@ jobs:
             -o "dist/relay-${GOOS}-${GOARCH}${EXT}" ./cmd/relay
 
       - name: Upload binary
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: relay-${{ matrix.goos }}-${{ matrix.goarch }}
           path: dist/
